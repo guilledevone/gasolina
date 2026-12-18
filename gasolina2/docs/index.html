@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gasolina cerca</title>
+  <meta name="theme-color" content="#0b5fff">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>⛽ Gasolina cerca</h1></header>
+  <main>
+    <section class="controls" aria-label="Filtros">
+      <label>Carburante <select id="fuel"></select></label>
+      <label>Radio: <output id="radiusOut" for="radius"></output> km
+        <input id="radius" type="range" min="1" max="100" step="1"></label>
+      <button id="locate" type="button">📍 Usar mi ubicación</button>
+      <form id="placeForm">
+        <label>Municipio o código postal <input id="place" type="text" autocomplete="off" list="places"><datalist id="places"></datalist></label>
+        <button type="submit">Buscar</button>
+      </form>
+    </section>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <section id="summary" aria-label="Resumen"></section>
+    <section id="hist" aria-label="Histórico de precios">
+      <h2>Histórico · <span id="histFuel"></span></h2>
+      <p class="legend">
+        <span class="lg lg-avg">— Media</span>
+        <span class="lg lg-min">- - Mínimo</span>
+      </p>
+      <div id="hist-chart"></div>
+    </section>
+    <ol id="list"></ol>
+  </main>
+  <footer>
+    <p>Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico.
+       Datos actualizados: <span id="updated">—</span></p>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

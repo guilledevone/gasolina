@@ -1,0 +1,36 @@
+:root{--bg:#f6f7f9;--fg:#14181f;--card:#fff;--muted:#555d6b;--accent:#0b5fff;--line:#d9dde4;--good:#0a7a3d}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--fg:#eef1f6;--card:#1a1f29;--muted:#a5adbb;--accent:#6b9bff;--line:#2d3442;--good:#4cd48a}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header,main,footer{max-width:640px;margin:0 auto;padding:.75rem 1rem}
+h1{font-size:1.3rem;margin:0}
+.controls{display:grid;gap:.75rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem}
+label{display:grid;gap:.25rem;font-size:.9rem;color:var(--muted)}
+select,input[type=text],button{font:inherit;padding:.6rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);min-height:44px}
+button{background:var(--accent);color:#fff;border:0;cursor:pointer}
+#placeForm{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:end}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#msg{min-height:1.4em;color:var(--muted)}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.5rem 0}
+#summary div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;font-size:.8rem;color:var(--muted)}
+#summary strong{display:block;font-size:1.1rem;color:var(--fg)}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+#list li{display:grid;grid-template-columns:1fr auto;gap:.25rem .75rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.75rem}
+.price{font-size:1.25rem;font-weight:700;text-align:right}
+.sub{color:var(--muted);font-size:.85rem}
+a.go{color:var(--accent);font-weight:600}
+.up{color:#c0392b}.down{color:var(--good)}
+footer{font-size:.8rem;color:var(--muted)}
+
+/* Histórico */
+#hist{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.75rem;margin:.5rem 0 .75rem}
+#hist h2{font-size:1rem;margin:0 0 .25rem}
+#hist-chart{color:var(--muted);font-size:.85rem}
+#hist-chart svg{width:100%;height:auto;display:block}
+.legend{margin:0 0 .25rem;font-size:.8rem}
+.lg-avg{color:var(--good);margin-right:1rem}
+.lg-min{color:var(--accent)}
+.h-grid{stroke:var(--line)}
+.h-txt{fill:var(--muted);font-size:11px}
+.h-avg{fill:none;stroke:var(--good);stroke-width:2.5;stroke-linejoin:round}
+.h-min{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
